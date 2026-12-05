@@ -1,4 +1,5 @@
 import streamlit as st
+import os
 import pandas as pd
 import numpy as np
 import plotly.express as px
@@ -16,7 +17,8 @@ st.set_page_config(page_title="Indian Railways Explorer", page_icon="🚆", layo
 # ==========================================
 @st.cache_data
 def load_and_clean_data():
-    df = pd.read_csv("train.csv", dtype=str)
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    df = pd.read_csv(os.path.join(BASE_DIR, "train.csv"), dtype=str)
     
     # Fix broken rows
     broken = df[df["Train No"] == "K"].index
