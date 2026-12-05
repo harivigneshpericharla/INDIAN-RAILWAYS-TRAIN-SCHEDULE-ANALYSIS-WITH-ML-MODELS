@@ -1,69 +1,41 @@
 # Indian Railways Train Schedule Analysis 🚆
 
-A Data Science and Machine Learning project that analyzes Indian Railways train schedules using Python. The project explores train routes, distances, running times, speeds, station activity, and uses classification algorithms to predict train categories.
+**🌐 Live Demo:** [Indian Railways Explorer](https://indian-railways-ml.streamlit.app/)
+
+A Data Science and Machine Learning project that analyzes Indian Railways train schedules to explore routes, distances, running times, speeds, and station activity.
 
 ## 📌 Project Overview
 
-This project uses the December 2017 Indian Railways train schedule dataset to perform data cleaning, exploratory data analysis (EDA), feature engineering, and machine learning.
+Uses the December 2017 Indian Railways dataset for data cleaning, EDA, feature engineering, and machine learning to classify trains into Special, Mail/Express, and Superfast categories.
 
-The main goal is to understand railway scheduling patterns and predict whether a train belongs to the **Special, Mail/Express, or Superfast** category.
+## 🎯 Objectives
 
-## 🎯 Project Objectives
+- Identify longest and shortest train routes.
+- Find the busiest railway stations.
+- Analyze train speeds and route distances.
+- Study relationships between stops, distance, and running time.
+- Predict train categories using ML algorithms.
 
-1. Identify the longest and shortest train routes.
-2. Find the top 10 busiest railway stations.
-3. Identify the most common starting and ending stations.
-4. Compare average speeds across train categories.
-5. Analyze the relationship between route distance, number of stops, and halt time.
-6. Predict train categories using machine learning classification models.
+## 📊 Dataset
 
-## 📊 Dataset Information
-
-- **Dataset:** Indian Railways Train Schedule
-- **Time Period:** December 2017
 - **Total Trains:** 577
-- **Raw Records:** 10,222 train-stop records
-- **Cleaned Records:** 10,220 train-stop records
-
-### Important Features
-
-- Train Number
-- Train Name
-- Station Name
-- Arrival Time
-- Departure Time
-- Distance
-- Source Station
-- Destination Station
+- **Raw Records:** 10,222
+- **Cleaned Records:** 10,220
+- **Time Period:** December 2017
 
 ## 🛠️ Technologies Used
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
+Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Streamlit, and Plotly.
 
-## ⚙️ Project Workflow
+## 🤖 Machine Learning Models
 
-1. **Data Loading:** Import the railway dataset using Pandas.
-2. **Data Cleaning:** Fix broken rows, handle missing values, remove duplicates, and clean text data.
-3. **Preprocessing:** Convert time and numerical columns into suitable formats.
-4. **Feature Engineering:** Calculate running hours, average halt time, average speed, and stops per 100 km.
-5. **Exploratory Data Analysis:** Study route distances, train speeds, station activity, and correlations.
-6. **Machine Learning:** Train and evaluate five classification algorithms.
-7. **Model Comparison:** Compare model performance using accuracy, precision, recall, and macro F1-score.
+Five classification algorithms were used:
 
-## 🤖 Machine Learning Algorithms
-
-The project uses five classification algorithms:
-
-1. Logistic Regression
-2. K-Nearest Neighbors (KNN)
-3. Support Vector Machine (SVM)
-4. Random Forest Classifier
-5. Decision Tree Classifier
+- Logistic Regression
+- K-Nearest Neighbors (KNN)
+- Support Vector Machine (SVM)
+- Random Forest
+- Decision Tree
 
 ### Model Performance
 
@@ -71,74 +43,47 @@ The project uses five classification algorithms:
 |---|---:|---:|
 | Random Forest | 83.62% | 84.05% |
 | Decision Tree | 74.14% | 74.33% |
-| SVM (RBF) | 68.10% | 68.24% |
+| SVM | 68.10% | 68.24% |
 | KNN | 66.38% | 64.23% |
 | Logistic Regression | 60.34% | 61.01% |
 
-**Best Performing Model:** Random Forest Classifier
-
-Random Forest achieved the highest accuracy of **83.62%** and macro F1-score of **84.05%**.
+**Best Model:** Random Forest Classifier.
 
 ## 📈 Key Findings
 
 - Superfast trains have the highest average speed.
-- Longer routes generally require more running hours.
-- Longer routes tend to have more stops.
-- Kalyan Junction is among the busiest stations in the dataset.
-- Random Forest performs best among the five classification models.
+- Longer routes generally have more stops and running hours.
+- Kalyan Junction is among the busiest stations.
+- Random Forest achieved the best classification performance.
 
 ## 📂 Project Structure
 
 ```text
 Indian-Railways-Train-Analysis/
-│
+├── app.py
 ├── project-code.py
 ├── train.csv
+├── requirements.txt
 ├── README.md
 └── PPT.pptx
 ```
 
-## ▶️ How to Run the Project
-
-### 1. Clone the Repository
+## ▶️ How to Run
 
 ```bash
 git clone <your-repository-link>
-```
-
-### 2. Open the Project Folder
-
-```bash
 cd Indian-Railways-Train-Analysis
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-### 3. Install Required Libraries
-
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-```
-
-### 4. Run the Python File
-
-```bash
-python project-code.py
-```
-
-Make sure `train.csv` is in the same folder as `project-code.py`.
-
-## 📌 Conclusion
-
-This project demonstrates how data science and machine learning can be used to analyze railway schedules and discover useful operational patterns.
-
-By comparing five classification algorithms, Random Forest was identified as the best-performing model for predicting train categories.
+Make sure `train.csv` is in the same folder as `app.py`.
 
 ## 🔮 Future Scope
 
-- Integration of real-time railway data.
-- Train delay analysis.
-- Arrival-time prediction.
+- Real-time railway data integration.
+- Train delay and arrival-time prediction.
 - Analysis using updated railway datasets.
-- Development of an interactive analytics dashboard.
 
 ## 👨‍💻 Author
 
@@ -148,4 +93,4 @@ Lovely Professional University
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+⭐ If you like this project, consider giving the repository a star!
